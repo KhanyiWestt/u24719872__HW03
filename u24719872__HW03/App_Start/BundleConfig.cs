@@ -25,6 +25,8 @@ namespace u24719872__HW03
             bundles.Add(new StyleBundle("~/Content/css").Include(
                       "~/Content/bootstrap.css",
                       "~/Content/site.css"));
+            bundles.Add(new ScriptBundle("~/bundles/chartjs").Include(
+                "~/Scripts/chartjs/chart.min.js"));
         }
     }
 }

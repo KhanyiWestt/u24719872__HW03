@@ -1,33 +1,551 @@
-﻿@{
-    ViewBag.Title = "Home Page";
+﻿@model u24719872__HW03.Models.CombinedViewModel
+@{
+    ViewBag.Title = "BikeStores Home";
 }
 
-<main>
-    <section class="row" aria-labelledby="aspnetTitle">
-        <h1 id="title">ASP.NET</h1>
-        <p class="lead">ASP.NET is a free web framework for building great Web sites and Web applications using HTML, CSS and JavaScript.</p>
-        <p><a href="https://asp.net" class="btn btn-primary btn-md">Learn more &raquo;</a></p>
-    </section>
+<style>
+    .section-box {
+        min-height: 400px;
+        border-radius: 10px;
+        background-color: #fff;
+    }
+
+    h5 {
+        font-weight: 600;
+        
+    }
+
+    .placeholder-text {
+        color: #aaa;
+        font-style: italic;
+        text-align: center;
+        margin-top: 120px;
+    }
+
+    h4 {
+        font-size: 14px;
+        
+    }
+
+    .pagination-container {
+        text-align: center;
+        margin-top: 15px;
+        padding-top: 10px;
+        border-top: 1px solid #ddd;
+        
+    }
+
+    .pagination-btn {
+        margin: 0 2px;
+        padding: 3px 8px;
+        border: 1px solid #ccc;
+        background: white;
+        cursor: pointer;
+        text-decoration: none;
+        color: #333;
+        display: inline-block;
+        border-radius: 3px;
+
+    }
+
+        .pagination-btn:hover {
+            background: #e9ecef;
+        }
+
+        .pagination-btn.active {
+            background-color: #FFAA33;
+            color: black;
+            border-color: black;
+        }
+
+    .pagination-ellipsis {
+        margin: 0 5px;
+        color: #6c757d;
+        display: inline-block;
+    }
+
+    .product-image-placeholder {
+        width: 150px;
+        height: 150px;
+        border: 2px solid #999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 15px auto;
+        background-color: #f5f5f5;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .create-btn {
+        background-color: #FF7518;
+        color: black;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+        .create-btn:hover {
+            background-color: #FAC898;
+        }
+
+    .modal-header {
+        background-color: #FF7518;
+    }
+    h1{
+        color: white;
+        text-align: center;
+    }
+</style>
+
+<h1>BikeStores</h1>
+<div class="container-fluid mt-4">
 
     <div class="row">
-        <section class="col-md-4" aria-labelledby="gettingStartedTitle">
-            <h2 id="gettingStartedTitle">Getting started</h2>
-            <p>
-                ASP.NET MVC gives you a powerful, patterns-based way to build dynamic websites that
-                enables a clean separation of concerns and gives you full control over markup
-                for enjoyable, agile development.
-            </p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301865">Learn more &raquo;</a></p>
-        </section>
-        <section class="col-md-4" aria-labelledby="librariesTitle">
-            <h2 id="librariesTitle">Get more libraries</h2>
-            <p>NuGet is a free Visual Studio extension that makes it easy to add, remove, and update libraries and tools in Visual Studio projects.</p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301866">Learn more &raquo;</a></p>
-        </section>
-        <section class="col-md-4" aria-labelledby="hostingTitle">
-            <h2 id="hostingTitle">Web Hosting</h2>
-            <p>You can easily find a web hosting company that offers the right mix of features and price for your applications.</p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301867">Learn more &raquo;</a></p>
-        </section>
+        <!-- ========== STAFF PANEL ========== -->
+        <div class="col-md-4">
+            <div class="section-box card shadow-sm p-3">
+                <div class="d-flex justify-content-between align-items-center mb-3" style="background-color: #FFAA33;">
+                    <h5 class="mb-0">Staff</h5>
+                    <button class="create-btn" data-bs-toggle="modal" data-bs-target="#createStaffModal">Create</button>
+                </div>
+
+                @if (Model.staff != null && Model.staff.Any())
+                {
+                    var currentStaff = Model.staff.First();
+                    var soldProducts = currentStaff.orders?
+                        .SelectMany(o => o.order_items?
+                            .Select(oi => oi.products)?
+                            .Where(p => p != null) ?? Enumerable.Empty<u24719872__HW03.Models.products>())
+                        .Take(3)
+                        .ToList() ?? new List<u24719872__HW03.Models.products>();
+
+                    <div>
+                        <p><strong>First Name:</strong> @currentStaff.first_name</p>
+                        <p><strong>Last Name:</strong> @currentStaff.last_name</p>
+                        <p><strong>Staff ID:</strong> @currentStaff.staff_id</p>
+
+                    </div>
+
+                    <div style="outline: 2px solid black; padding: 10px; margin-top: 15px;">
+                        
+                        @if (soldProducts.Any())
+                        {
+                            foreach (var product in soldProducts)
+                            {
+                                <div style="padding: 8px; border-bottom: 1px solid #eee;">
+                                    <p> Sold items @product.product_name</p>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="placeholder-text">
+                        <p>No staff member to display</p>
+                    </div>
+                }
+
+                <!-- Staff Pagination -->
+                <div class="pagination-container">
+                    @{
+                        int currentStaffPage = ViewBag.StaffPage;
+                        int totalStaffPages = ViewBag.StaffTotalPages;
+
+                        if (totalStaffPages > 0)
+                        {
+                            // Previous button
+                            if (currentStaffPage > 1)
+                            {
+                                <a href="@Url.Action("Index", new { staffPage = currentStaffPage - 1, customerPage = ViewBag.CustomerPage, productPage = ViewBag.ProductPage, brandId = ViewBag.SelectedBrandId, categoryId = ViewBag.SelectedCategoryId })"
+                                   class="pagination-btn">&laquo;</a>
+                            }
+
+                            // Page numbers
+                            for (int i = 1; i <= totalStaffPages; i++)
+                            {
+                                if (i == 1 || i == totalStaffPages || (i >= currentStaffPage - 1 && i <= currentStaffPage + 1))
+                                {
+                                    <a href="@Url.Action("Index", new { staffPage = i, customerPage = ViewBag.CustomerPage, productPage = ViewBag.ProductPage, brandId = ViewBag.SelectedBrandId, categoryId = ViewBag.SelectedCategoryId })"
+                                       class="pagination-btn @(i == currentStaffPage ? "active" : "")">@i</a>
+                                }
+                                else if (i == currentStaffPage - 2 || i == currentStaffPage + 2)
+                                {
+                                    <span class="pagination-ellipsis">...</span>
+                                }
+                            }
+
+                            // Next button
+                            if (currentStaffPage < totalStaffPages)
+                            {
+                                <a href="@Url.Action("Index", new { staffPage = currentStaffPage + 1, customerPage = ViewBag.CustomerPage, productPage = ViewBag.ProductPage, brandId = ViewBag.SelectedBrandId, categoryId = ViewBag.SelectedCategoryId })"
+                                   class="pagination-btn">&raquo;</a>
+                            }
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== CUSTOMER PANEL ========== -->
+        <div class="col-md-4">
+            <div class="section-box card shadow-sm p-3">
+
+                <div class="d-flex justify-content-between align-items-center mb-3 " style="background-color: #FFAA33;">
+                    <h5 class="mb-0">Customer</h5>
+                    <button class="create-btn" data-bs-toggle="modal" data-bs-target="#createCustomerModal">Create</button>
+                </div>
+
+                @if (Model.customer != null && Model.customer.Any())
+                {
+                    var currentCustomer = Model.customer.First();
+                    var purchasedProducts = currentCustomer.orders?
+                        .SelectMany(o => o.order_items?
+                            .Select(oi => oi.products)?
+                            .Where(p => p != null) ?? Enumerable.Empty<u24719872__HW03.Models.products>())
+                        .Take(3)
+                        .ToList() ?? new List<u24719872__HW03.Models.products>();
+
+                    <div>
+                        <p><strong>First Name:</strong> @currentCustomer.first_name</p>
+                        <p><strong>Last Name:</strong> @currentCustomer.last_name</p>
+                        <p><strong>Customer ID:</strong> @currentCustomer.customer_id</p>
+
+                    </div>
+
+                    <div style="outline: 2px solid black; padding: 10px; margin-top: 15px;">
+
+                        @if (purchasedProducts.Any())
+                        {
+                            foreach (var product in purchasedProducts)
+                            {
+                                <div style="padding: 8px; border-bottom: 1px solid #eee;">
+                                    <h6>Purchased item @product.product_name</h6>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <p class="text-center">No products purchased</p>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="placeholder-text">
+                        <p>No customer to display</p>
+                    </div>
+                }
+
+                <!-- Customer Pagination -->
+                <div class="pagination-container">
+                    @{
+                        int currentCustomerPage = ViewBag.CustomerPage;
+                        int totalCustomerPages = ViewBag.CustomerTotalPages;
+
+                        if (totalCustomerPages > 0)
+                        {
+                            // Previous button
+                            if (currentCustomerPage > 1)
+                            {
+                                <a href="@Url.Action("Index", new { staffPage = ViewBag.StaffPage, customerPage = currentCustomerPage - 1, productPage = ViewBag.ProductPage, brandId = ViewBag.SelectedBrandId, categoryId = ViewBag.SelectedCategoryId })"
+                                   class="pagination-btn">&laquo;</a>
+                            }
+
+                            // Page numbers
+                            for (int i = 1; i <= totalCustomerPages; i++)
+                            {
+                                if (i == 1 || i == totalCustomerPages || (i >= currentCustomerPage - 1 && i <= currentCustomerPage + 1))
+                                {
+                                    <a href="@Url.Action("Index", new { staffPage = ViewBag.StaffPage, customerPage = i, productPage = ViewBag.ProductPage, brandId = ViewBag.SelectedBrandId, categoryId = ViewBag.SelectedCategoryId })"
+                                       class="pagination-btn @(i == currentCustomerPage ? "active" : "")">@i</a>
+                                }
+                                else if (i == currentCustomerPage - 2 || i == currentCustomerPage + 2)
+                                {
+                                    <span class="pagination-ellipsis">...</span>
+                                }
+                            }
+
+                            // Next button
+                            if (currentCustomerPage < totalCustomerPages)
+                            {
+                                <a href="@Url.Action("Index", new { staffPage = ViewBag.StaffPage, customerPage = currentCustomerPage + 1, productPage = ViewBag.ProductPage, brandId = ViewBag.SelectedBrandId, categoryId = ViewBag.SelectedCategoryId })"
+                                   class="pagination-btn">&raquo;</a>
+                            }
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== PRODUCT PANEL ========== -->
+        <div class="col-md-4">
+            <div class="section-box card shadow-sm p-3">
+                <div class="row mb-4">
+                    <h5 class="mb-0" style="background-color: #FFAA33;">Product details</h5>
+                    <!--PRODUCT FILTERS-->
+
+
+
+                    <div class="row">
+                       <b><h7>Filter</h7></b> 
+                        <div class="col-md-6">
+                            <form method="get" action="@Url.Action("Index", "Home")">
+
+                                <select name="brandId" class="form-select" onchange="this.form.submit()">
+                                    <option value="">Brands </option>
+                                    @foreach (var b in Model.brand)
+                                    {
+                                        <option value="@b.brand_id" @(ViewBag.SelectedBrandId == b.brand_id ? "selected" : "")>
+                                            @b.brand_name
+                                        </option>
+                                    }
+                                </select>
+                                @if (ViewBag.SelectedCategoryId != null)
+                                {
+                                    <input type="hidden" name="categoryId" value="@ViewBag.SelectedCategoryId" />
+                                }
+                                <input type="hidden" name="staffPage" value="@ViewBag.StaffPage" />
+                                <input type="hidden" name="customerPage" value="@ViewBag.CustomerPage" />
+                                <input type="hidden" name="productPage" value="1" />
+                            </form>
+                        </div>
+
+                        <div class="col-md-6">
+                            <form method="get" action="@Url.Action("Index", "Home")">
+
+                                <select name="categoryId" class="form-select" onchange="this.form.submit()">
+                                    <option value="">Categories </option>
+                                    @foreach (var cat in Model.category)
+                                    {
+                                        <option value="@cat.category_id" @(ViewBag.SelectedCategoryId == cat.category_id ? "selected" : "")>
+                                            @cat.category_name
+                                        </option>
+                                    }
+                                </select>
+                                @if (ViewBag.SelectedBrandId != null)
+                                {
+                                    <input type="hidden" name="brandId" value="@ViewBag.SelectedBrandId" />
+                                }
+                                <input type="hidden" name="staffPage" value="@ViewBag.StaffPage" />
+                                <input type="hidden" name="customerPage" value="@ViewBag.CustomerPage" />
+                                <input type="hidden" name="productPage" value="1" />
+                            </form>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-3" style="background-color: #FFAA33;">
+                  
+
+                </div>
+
+                @if (Model.product != null && Model.product.Any())
+                {
+                    var currentProduct = Model.product.First();
+
+                    <div>
+                        <p><strong>Name:</strong> @currentProduct.product_name</p>
+                        <p><strong>Product ID:</strong> @currentProduct.product_id</p>
+                        <p><strong>Brand:</strong> @currentProduct.brands.brand_name</p>
+                        <p><strong>Category:</strong> @currentProduct.categories.category_name</p>
+                        <p><strong>Price:</strong> R @currentProduct.list_price</p>
+                    </div>
+
+                    <div class="product-image-placeholder">
+                        <img src="~/Content/Images/@(currentProduct.brands.brand_name.Replace(" ", "_"))1.jpeg"
+                             style="max-width: 100%; max-height: 100%; object-fit: contain;"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                        <span style="display:none;">Bicycle Image</span>
+                    </div>
+                }
+                else
+                {
+                    <div class="placeholder-text">
+                        <p>No product to display</p>
+                    </div>
+                }
+
+                <!-- Product Pagination -->
+                <div class="pagination-container">
+                    @{
+                        int currentProductPage = ViewBag.ProductPage;
+                        int totalProductPages = ViewBag.ProductTotalPages;
+
+                        if (totalProductPages > 0)
+                        {
+                            // Previous button
+                            if (currentProductPage > 1)
+                            {
+                                <a href="@Url.Action("Index", new { staffPage = ViewBag.StaffPage, customerPage = ViewBag.CustomerPage, productPage = currentProductPage - 1, brandId = ViewBag.SelectedBrandId, categoryId = ViewBag.SelectedCategoryId })"
+                                   class="pagination-btn">&laquo;</a>
+                            }
+
+                            // Page numbers
+                            for (int i = 1; i <= totalProductPages; i++)
+                            {
+                                if (i == 1 || i == totalProductPages || (i >= currentProductPage - 1 && i <= currentProductPage + 1))
+                                {
+                                    <a href="@Url.Action("Index", new { staffPage = ViewBag.StaffPage, customerPage = ViewBag.CustomerPage, productPage = i, brandId = ViewBag.SelectedBrandId, categoryId = ViewBag.SelectedCategoryId })"
+                                       class="pagination-btn @(i == currentProductPage ? "active" : "")">@i</a>
+                                }
+                                else if (i == currentProductPage - 2 || i == currentProductPage + 2)
+                                {
+                                    <span class="pagination-ellipsis">...</span>
+                                }
+                            }
+
+                            // Next button
+                            if (currentProductPage < totalProductPages)
+                            {
+                                <a href="@Url.Action("Index", new { staffPage = ViewBag.StaffPage, customerPage = ViewBag.CustomerPage, productPage = currentProductPage + 1, brandId = ViewBag.SelectedBrandId, categoryId = ViewBag.SelectedCategoryId })"
+                                   class="pagination-btn">&raquo;</a>
+                            }
+                        }
+                    }
+                </div>
+            </div>
+        </div>
     </div>
-</main>
+</div>
+
+<!-- Keep your existing modals for Create Staff and Create Customer -->
+<!-- MODALS -->
+<!-- MODAL: CREATE STAFF -->
+<div class="modal fade" id="createStaffModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create Staff</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("CreateStaff", "Home", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">First Name *</label>
+                            @Html.TextBox("first_name", null, new { @class = "form-control", required = "required" })
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Last Name *</label>
+                            @Html.TextBox("last_name", null, new { @class = "form-control", required = "required" })
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Email *</label>
+                            @Html.TextBox("email", null, new { @class = "form-control", type = "email", required = "required" })
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone</label>
+                            @Html.TextBox("phone", null, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Active *</label>
+                            <select name="active" class="form-control" required>
+                                <option value="1" selected>Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Store ID *</label>
+                            @Html.TextBox("store_id", null, new { @class = "form-control", type = "number", required = "required", min = "1" })
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Manager ID</label>
+                            @Html.TextBox("manager_id", null, new { @class = "form-control", type = "number" })
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-success">Create Staff</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: CREATE CUSTOMER -->
+<div class="modal fade" id="createCustomerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create Customer</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("CreateCustomer", "Home", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">First Name *</label>
+                            @Html.TextBox("first_name", null, new { @class = "form-control", required = "required" })
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Last Name *</label>
+                            @Html.TextBox("last_name", null, new { @class = "form-control", required = "required" })
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Email</label>
+                            @Html.TextBox("email", null, new { @class = "form-control", type = "email" })
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone</label>
+                            @Html.TextBox("phone", null, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Street</label>
+                        @Html.TextBox("street", null, new { @class = "form-control" })
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">City</label>
+                            @Html.TextBox("city", null, new { @class = "form-control" })
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">State</label>
+                            @Html.TextBox("state", null, new { @class = "form-control" })
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Zip Code</label>
+                            @Html.TextBox("zip_code", null, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-success">Create</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleFilterSection() {
+            // This will refresh the page with the filter section already showing
+            window.location.href = '@Url.Action("Index", new { staffPage = ViewBag.StaffPage, customerPage = ViewBag.CustomerPage, productPage = ViewBag.ProductPage, brandId = ViewBag.SelectedBrandId, categoryId = ViewBag.SelectedCategoryId })';
+        }
+    </script>
+}

@@ -129,7 +129,13 @@
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\CustListController.cs" />
+    <Compile Include="Controllers\DisplayController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\MaintainController.cs" />
+    <Compile Include="Controllers\ProductListController.cs" />
+    <Compile Include="Controllers\ReportController.cs" />
+    <Compile Include="Controllers\StaffListController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -143,6 +149,7 @@
     <Compile Include="Models\customers.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\DataPoint.cs" />
     <Compile Include="Models\Model1.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -167,6 +174,7 @@
     <Compile Include="Models\products.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\ReportingModel.cs" />
     <Compile Include="Models\staffs.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -195,6 +203,29 @@
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\Images\Electra_Cruiser 1.jpeg" />
+    <Content Include="Content\Images\Electra_Cruiser.jpeg" />
+    <Content Include="Content\Images\Haro1.jpeg" />
+    <Content Include="Content\Images\Haro_mountain_bike.jpeg" />
+    <Content Include="Content\Images\Heller_bike2.jpeg" />
+    <Content Include="Content\Images\Heller1.jpeg" />
+    <Content Include="Content\Images\Pure_Cycles1.jpeg" />
+    <Content Include="Content\Images\Pure_Cycles2.jpeg" />
+    <Content Include="Content\Images\Ritchey_bike2.jpeg" />
+    <Content Include="Content\Images\Riychey1.jpeg" />
+    <Content Include="Content\Images\Strider1.jpeg" />
+    <Content Include="Content\Images\Strider_sport_bike.jpeg" />
+    <Content Include="Content\Images\Sun_Bicycles1.jpeg" />
+    <Content Include="Content\Images\Sun_bicycles_retro.jpeg" />
+    <Content Include="Content\Images\Surly1.jpeg" />
+    <Content Include="Content\Images\Surly_preamble_bike.jpeg" />
+    <Content Include="Content\Images\Trek1.jpeg" />
+    <Content Include="Content\Images\Trek_Xcaliber_bike.jpeg" />
+    <Content Include="Content\Other\bike.png" />
+    <Content Include="Content\Other\logo.png" />
+    <Content Include="Content\Other\shop1.jpg" />
+    <Content Include="Content\Other\shop2.jpg" />
+    <Content Include="Content\Other\shop3.jpeg" />
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
@@ -232,6 +263,140 @@
     <Content Include="Scripts\jquery.validate.unobtrusive.js" />
     <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\icons\default\icons.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\models\dom\model.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\notices.txt" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\accordion\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\advlist\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\anchor\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\autolink\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\autoresize\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\autosave\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\charmap\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\codesample\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\code\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\directionality\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\emoticons\js\emojiimages.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\emoticons\js\emojiimages.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\emoticons\js\emojis.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\emoticons\js\emojis.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\emoticons\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\fullscreen\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\ar.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\bg-BG.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\bg_BG.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\ca.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\cs.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\da.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\de.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\el.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\en.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\es.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\eu.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\fa.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\fi.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\fr-FR.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\fr_FR.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\he-IL.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\he_IL.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\hi.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\hr.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\hu-HU.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\hu_HU.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\id.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\it.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\ja.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\kk.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\ko-KR.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\ko_KR.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\ms.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\nb-NO.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\nb_NO.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\nl.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\pl.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\pt-BR.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\pt-PT.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\pt_BR.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\pt_PT.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\ro.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\ru.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\sk.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\sl-SI.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\sl_SI.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\sv-SE.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\sv_SE.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\th-TH.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\th_TH.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\tr.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\uk.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\vi.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\zh-CN.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\zh-TW.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\zh_CN.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\js\i18n\keynav\zh_TW.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\help\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\image\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\importcss\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\insertdatetime\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\link\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\lists\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\media\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\nonbreaking\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\pagebreak\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\preview\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\quickbars\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\save\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\searchreplace\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\table\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\visualblocks\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\visualchars\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\plugins\wordcount\plugin.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\content\dark\content.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\content\dark\content.min.css" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\content\default\content.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\content\default\content.min.css" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\content\document\content.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\content\document\content.min.css" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\content\tinymce-5-dark\content.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\content\tinymce-5-dark\content.min.css" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\content\tinymce-5\content.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\content\tinymce-5\content.min.css" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\content\writer\content.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\content\writer\content.min.css" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\oxide-dark\content.inline.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\oxide-dark\content.inline.min.css" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\oxide-dark\content.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\oxide-dark\content.min.css" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\oxide-dark\skin.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\oxide-dark\skin.min.css" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\oxide-dark\skin.shadowdom.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\oxide-dark\skin.shadowdom.min.css" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\oxide\content.inline.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\oxide\content.inline.min.css" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\oxide\content.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\oxide\content.min.css" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\oxide\skin.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\oxide\skin.min.css" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\oxide\skin.shadowdom.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\oxide\skin.shadowdom.min.css" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\tinymce-5-dark\content.inline.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\tinymce-5-dark\content.inline.min.css" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\tinymce-5-dark\content.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\tinymce-5-dark\content.min.css" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\tinymce-5-dark\skin.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\tinymce-5-dark\skin.min.css" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\tinymce-5-dark\skin.shadowdom.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\tinymce-5-dark\skin.shadowdom.min.css" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\tinymce-5\content.inline.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\tinymce-5\content.inline.min.css" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\tinymce-5\content.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\tinymce-5\content.min.css" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\tinymce-5\skin.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\tinymce-5\skin.min.css" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\tinymce-5\skin.shadowdom.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\skins\ui\tinymce-5\skin.shadowdom.min.css" />
+    <Content Include="Scripts\tinymce\js\tinymce\themes\silver\theme.min.js" />
+    <Content Include="Scripts\tinymce\js\tinymce\tinymce.min.js" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -246,6 +411,18 @@
     <Content Include="Views\Home\About.cshtml" />
     <Content Include="Views\Home\Contact.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Maintain\Index.cshtml" />
+    <Content Include="Views\Maintain\_StaffModals.cshtml" />
+    <Content Include="Views\Maintain\_CustomerModals.cshtml" />
+    <Content Include="Views\Maintain\_ProductModals.cshtml" />
+    <Content Include="Views\Report\Index.cshtml" />
+    <Content Include="Views\StaffList\Index.cshtml" />
+    <Content Include="Views\CustList\Index.cshtml" />
+    <Content Include="Views\ProductList\Index.cshtml" />
+    <Content Include="Views\Display\Index.cshtml" />
+    <Content Include="Scripts\tinymce\CHANGELOG.md" />
+    <Content Include="Scripts\tinymce\js\tinymce\langs\README.md" />
+    <Content Include="Scripts\tinymce\js\tinymce\license.md" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -278,7 +455,11 @@
     <Content Include="Scripts\jquery-3.7.1.min.map" />
   </ItemGroup>
   <ItemGroup>
+    <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <TypeScriptCompile Include="Scripts\tinymce\js\tinymce\tinymce.d.ts" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

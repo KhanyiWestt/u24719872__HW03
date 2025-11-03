@@ -1,0 +1,323 @@
+﻿<!--CDN LINKS-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.0/chart.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.3/jspdf.umd.min.js"></script>
+<script src="jspdf.plugin.autotable.min.js"></script>
+<!-- TinyMCE Rich Text Editor -->
+<script src="https://cdn.tiny.cloud/1/hroskw91l4uyu3qxnq3sjzn8zupundbm2kd5aic9nfhwbllf/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+
+<div class="container-fluid mt-4">
+    <h2 class="mb-4" style="color: white;">Reports</h2>
+
+    <!-- Report Selection -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5><i class="fas fa-filter"></i> Select Report Type</h5>
+        </div>
+        <div class="card-body">
+            <form id="reportForm">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="reportType"><strong>Report Type</strong></label>
+                        <select id="reportType" class="form-control">
+                            <option value="">-- Select Report --</option>
+                            <option value="popularProducts">Popular Products</option>
+                            <option value="currentSales">Current Sales</option>
+                            <option value="stockItems">Stock Items</option>
+                            <option value="orderHistory">Order History</option>
+                            <option value="salesFrequency">Sales Frequency</option>
+                            <option value="durationAnalysis">Delivery Duration</option>
+                            <option value="customerPerformance">Customer Performance</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3" id="customerIdDiv" style="display: none;">
+                        <label for="customerId">Customer ID (Optional)</label>
+                        <input type="number" id="customerId" class="form-control" />
+                    </div>
+                    <div class="col-md-3">
+                        <label>&nbsp;</label>
+                        <button type="button" id="generateReport" class="btn btn-success btn-block">
+                            <i class="fas fa-play"></i> Generate
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Report Display -->
+    <div id="reportSection" style="display: none;">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 id="reportTitle"><i class="fas fa-file-alt"></i> Report Title</h5>
+            </div>
+            <div class="card-body">
+                <div id="chartContainer" style="height: 400px; width: 100%; display: none;"></div>
+                <div class="table-responsive mt-4">
+                    <table class="table table-striped table-bordered">
+                        <thead><tr id="tableHeaders"></tr></thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+                <div class="alert alert-info mt-3" id="reportSummary" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Export -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-success text-white">
+                <h5><i class="fas fa-download"></i> Export Report</h5>
+            </div>
+            <div class="card-body">
+                <!-- TinyMCE Rich Text Editor Added Here -->
+                <div class="row mb-3">
+                    <div class="col-12">
+                        <label for="fileDescription"><strong>File Description</strong></label>
+                        <textarea id="fileDescriptionEditor" style="height: 200px;"></textarea>
+                    </div>
+                </div>
+
+                <form method="post" action="@Url.Action("SaveReport", "Report")">
+                    <input type="hidden" id="exportJsonData" name="jsonData" />
+                    <input type="hidden" id="fileDescription" name="description" />
+                    <div class="row">
+                        <div class="col-md-5">
+                            <label for="fileName">File Name</label>
+                            <input type="text" id="fileName" name="fileName" class="form-control" required />
+                        </div>
+                        <div class="col-md-3">
+                            <label for="fileType">File Type</label>
+                            <select id="fileType" name="fileType" class="form-control">
+                                <option value="json">JSON</option>
+                                <option value="csv">CSV</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label>&nbsp;</label>
+                            <button type="submit" class="btn btn-success btn-block">
+                                <i class="fas fa-file-export"></i> Save to Archive
+                            </button>
+                        </div>
+                        <div class="text-end mb-4">
+                            <button id="downloadPdf" class="btn btn-danger">
+                                <i class="fas fa-file-pdf"></i> Download PDF Report
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Archive -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-secondary text-white">
+            <h5><i class="fas fa-archive"></i> Document Archive</h5>
+        </div>
+        <div class="card-body">
+            @if (ViewBag.Files != null && ViewBag.Files.Count > 0)
+            {
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>File Name</th>
+                            <th>Date Created</th>
+                            <th>Size</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (System.IO.FileInfo file in ViewBag.Files)
+                        {
+                            <tr>
+                                <td>@file.Name</td>
+                                <td>@file.CreationTime.ToString("yyyy-MM-dd HH:mm")</td>
+                                <td>@((file.Length / 1024.0).ToString("N2")) KB</td>
+                                <td>
+                                    <a href="@Url.Action("Download", "Report", new { name = file.Name })" class="btn btn-sm btn-primary">
+                                        <i class="fas fa-download"></i> Download
+                                    </a>
+                                    <a href="@Url.Action("Delete", "Report", new { name = file.Name })" class="btn btn-sm btn-danger"
+                                       onclick="return confirm('Delete this report?')">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <div class="alert alert-warning text-center">
+                    <i class="fas fa-info-circle"></i> No saved reports found.
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+    // Initialize TinyMCE Rich Text Editor
+    tinymce.init({
+        selector: '#fileDescriptionEditor',
+        plugins: 'advlist autolink lists link image charmap preview anchor pagebreak',
+        toolbar: 'undo redo | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link',
+        toolbar_mode: 'floating',
+        height: 200,
+        resize: true,
+        menubar: false,
+        statusbar: true,
+        promotion: false,
+        content_style: 'body { font-family: Arial, sans-serif; font-size: 14px; }'
+    });
+
+    document.getElementById('downloadPdf').addEventListener('click', async function () {
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF('p', 'pt', 'a4');
+        const chartContainer = document.getElementById('chartContainer');
+        const reportTable = document.getElementById('reportTable');
+
+        // Capture chart
+        await html2canvas(chartContainer).then(canvas => {
+            const imgData = canvas.toDataURL('image/png');
+            pdf.text("BikeStores Report", 40, 40);
+            pdf.addImage(imgData, 'PNG', 40, 60, 500, 300);
+        });
+
+        // Capture table
+        await html2canvas(reportTable).then(canvas => {
+            const imgData = canvas.toDataURL('image/png');
+            pdf.addPage();
+            pdf.text("Report Data Table", 40, 40);
+            pdf.addImage(imgData, 'PNG', 40, 60, 500, 500);
+        });
+
+        pdf.save(`${currentReportType}_Report.pdf`);
+    });
+    let currentReportData = null;
+    let currentReportType = '';
+    let chart = null;
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const reportType = document.getElementById('reportType');
+        const customerIdDiv = document.getElementById('customerIdDiv');
+        const generateBtn = document.getElementById('generateReport');
+        const exportForm = document.querySelector('form[method="post"]');
+
+        reportType.addEventListener('change', function () {
+            customerIdDiv.style.display = this.value === 'orderHistory' ? 'block' : 'none';
+        });
+
+        generateBtn.addEventListener('click', function () {
+            const type = reportType.value;
+            if (!type) return alert('Select a report type');
+
+            currentReportType = type;
+            const url = getReportUrl(type);
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    currentReportData = data;
+                    renderReport(type, data);
+                })
+                .catch(err => alert('Error loading report'));
+        });
+
+        // Update form submission to include description
+        exportForm.addEventListener('submit', function (e) {
+            const description = tinymce.get('fileDescriptionEditor').getContent();
+            document.getElementById('fileDescription').value = description;
+        });
+    });
+
+    function getReportUrl(type) {
+        const cid = document.getElementById('customerId').value;
+        switch (type) {
+            case 'popularProducts': return '/Report/GetPopularProductReport';
+            case 'currentSales': return '/Report/CurrentSalesReport';
+            case 'stockItems': return '/Report/StockItemsReport';
+            case 'orderHistory': return cid ? `/Report/OrderHistoryReport?customerId=${cid}` : '/Report/OrderHistoryReport';
+            case 'salesFrequency': return '/Report/SalesFrequencyReport';
+            case 'durationAnalysis': return '/Report/DurationAnalysisReport';
+            case 'customerPerformance': return '/Report/CustomerPerformanceReport';
+            default: return '';
+        }
+    }
+
+    function renderReport(type, data) {
+        document.getElementById('reportSection').style.display = 'block';
+        document.getElementById('reportTitle').innerText = type.replace(/([A-Z])/g, ' $1').trim();
+        document.getElementById('fileName').value = type + '_' + new Date().toISOString().split('T')[0];
+        document.getElementById('exportJsonData').value = JSON.stringify(data);
+
+        let headers = '';
+        let rows = '';
+        let summary = '';
+
+
+        if (type === 'popularProducts' || type === 'salesFrequency' || type === 'customerPerformance') {
+            document.getElementById('chartContainer').style.display = 'block';
+
+            const dataPoints = data.map(item => ({
+                label: item.Label,
+                y: item.Y
+            }));
+
+            chart = new CanvasJS.Chart("chartContainer", {
+                animationEnabled: true,
+                theme: "light2",
+                title: { text: "Report Chart" },
+                axisY: { title: "Quantity / Score" },
+                data: [{
+                    type: "column",
+                    dataPoints: dataPoints
+                }]
+            });
+            chart.render();
+
+            headers = "<th>#</th><th>Label</th><th>Value</th>";
+            rows = data.map((item, index) =>
+                `<tr><td>${index + 1}</td><td>${item.Label}</td><td>${item.Y}</td></tr>`
+            ).join("");
+
+            summary = `Total entries: <strong>${data.length}</strong>`;
+        }
+        else if (type === 'currentSales') {
+            headers = "<th>#</th><th>Customer</th><th>Product</th><th>Staff</th><th>Quantity</th><th>Date</th>";
+            rows = data.map((item, index) => {
+                const date = new Date(item.Date).toLocaleDateString();
+                return `<tr><td>${index + 1}</td><td>${item.Customer}</td><td>${item.Product}</td><td>${item.Staff}</td><td>${item.Quantity}</td><td>${date}</td></tr>`;
+            }).join("");
+            summary = `Total transactions: <strong>${data.length}</strong>`;
+        }
+        else if (type === 'stockItems') {
+            headers = "<th>#</th><th>Product</th><th>Brand</th><th>Category</th><th>Quantity</th>";
+            rows = data.map((item, index) =>
+                `<tr><td>${index + 1}</td><td>${item.Product}</td><td>${item.Brand}</td><td>${item.Category}</td><td>${item.Quantity}</td></tr>`
+            ).join("");
+            summary = `Unsold stock items: <strong>${data.length}</strong>`;
+        }
+        else if (type === 'orderHistory') {
+            headers = "<th>#</th><th>Customer</th><th>Staff</th><th>Date</th><th>Products</th>";
+            rows = data.map((item, index) => {
+                const date = new Date(item.OrderDate).toLocaleDateString();
+                const products = item.Products.join(", ");
+                return `<tr><td>${index + 1}</td><td>${item.Customer}</td><td>${item.Staff}</td><td>${date}</td><td>${products}</td></tr>`;
+            }).join("");
+            summary = `Orders retrieved: <strong>${data.length}</strong>`;
+        }
+        else if (type === 'durationAnalysis') {
+            headers = "<th>Average Delivery Days</th>";
+            rows = `<tr><td>${data.AverageDeliveryDays}</td></tr>`;
+            summary = `Average delivery duration: <strong>${data.AverageDeliveryDays}</strong> days`;
+        }
+
+        document.getElementById('tableHeaders').innerHTML = headers;
+        document.getElementById('tableBody').innerHTML = rows;
+        document.getElementById('reportSummary').style.display = 'block';
+        document.getElementById('reportSummary').innerHTML = `<strong>Summary:</strong> ${summary}`;
+    }
+</script>

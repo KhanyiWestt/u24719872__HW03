@@ -1,0 +1,176 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+}
+<div>
+   
+
+    <h1>Welcome to BikeStores!</h1>
+</div>
+<div class="container-fluid">
+    
+    <!-- Carousel Section - Smaller with Rounded Corners -->
+    <div id="carouselExampleIndicators" class="carousel slide mb-4" data-ride="carousel" style="max-width: 800px; margin: 0 auto;">
+        <ol class="carousel-indicators">
+            <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+            <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+            <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+        </ol>
+        <div class="carousel-inner rounded-lg">
+            <div class="carousel-item active">
+                <img class="d-block w-100 rounded" src="~/Content/Other/shop1.jpg" alt="First slide" style="height: 300px; object-fit: cover;">
+            </div>
+            <div class="carousel-item">
+                <img class="d-block w-100 rounded" src="~/Content/Other/shop2.jpg" alt="Second slide" style="height: 300px; object-fit: cover;">
+            </div>
+            <div class="carousel-item">
+                <img class="d-block w-100 rounded" src="~/Content/Other/shop3.jpeg" alt="Third slide" style="height: 300px; object-fit: cover;">
+            </div>
+        </div>
+        <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            
+        </a>
+        <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            
+        </a>
+    </div>
+
+    <!-- Navigation Cards Section -->
+    <div class="row">
+        <!-- Maintain Card -->
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card h-100 text-white" style="background-color: #FFAC1C; ">
+                <div class="card-body text-center">
+                    <i class="fas fa-cogs fa-4x mb-3"></i>
+                    <h4 class="card-title">Maintain Data</h4>
+                    <p class="card-text">Update and delete staff, customers, and products</p>
+                </div>
+                <div class="card-footer bg-transparent border-top-0">
+                    <a href="@Url.Action("Index", "Maintain")" class="btn btn-light btn-block">Go to Maintain</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Card -->
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card h-100 text-white" style="background-color: #E97451; ">
+                <div class="card-body text-center">
+                    <i class="fas fa-bicycle fa-4x mb-3"></i>
+                    <h4 class="card-title">Products</h4>
+                    <p class="card-text">Browse product catalog with images and details</p>
+                </div>
+                <div class="card-footer bg-transparent border-top-0">
+                    <a href="@Url.Action("Index", "ProductList")" class="btn btn-light btn-block">View Products</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Staff Card -->
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card h-100 text-white" style="background-color: #F28C28; ">
+                <div class="card-body text-center">
+                    <i class="fas fa-user-tie fa-4x mb-3"></i>
+                    <h4 class="card-title">Staff</h4>
+                    <p class="card-text">View staff directory and team structure</p>
+                </div>
+                <div class="card-footer bg-transparent border-top-0">
+                    <a href="@Url.Action("Index", "StaffList")" class="btn btn-light btn-block">View Staff</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customers Card -->
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card h-100 text-white" style="background-color: #F88379; ">
+                <div class="card-body text-center">
+                    <i class="fas fa-users fa-4x mb-3"></i>
+                    <h4 class="card-title">Customers</h4>
+                    <p class="card-text">Access customer database and contact information</p>
+                </div>
+                <div class="card-footer bg-transparent border-top-0">
+                    <a href="@Url.Action("Index", "CustList")" class="btn btn-light btn-block">View Customers</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Create Card -->
+    <div class="col-lg-3 col-md-6 mb-4">
+        <div class="card h-100 text-white bg-info">
+            <div class="card-body text-center">
+                <i class="fas fa-users fa-4x mb-3"></i>
+                <h4 class="card-title">Create </h4>
+                <p class="card-text">Create new staff and customer details. </p>
+            </div>
+            <div class="card-footer bg-transparent border-top-0">
+                <a href="@Url.Action("Index", "Home")" class="btn btn-light btn-block">Go to Create</a>
+            </div>
+        </div>
+        
+    </div>
+    
+</div>
+
+
+<style>
+    .card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: none;
+    }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+    .btn-block {
+        font-weight: 600;
+    }
+
+    .fa-4x {
+        font-size: 3.5rem;
+    }
+    .carousel-inner.rounded-lg {
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .carousel-control-prev,
+    .carousel-control-next {
+        width: 10%;
+    }
+
+    .carousel-indicators {
+        bottom: -40px;
+    }
+
+        .carousel-indicators li {
+            background-color: #6c757d;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .carousel-indicators .active {
+            background-color: #007bff;
+        }
+    h1 {
+        color: white;
+        text-align: center;
+    }
+    
+</style>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            // Initialize carousel
+            $('#carouselExampleIndicators').carousel();
+
+            // Auto-advance carousel every 5 seconds
+            setInterval(function () {
+                $('#carouselExampleIndicators').carousel('next');
+            }, 5000);
+        });
+    </script>
+}
